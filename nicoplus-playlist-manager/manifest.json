@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "NicoPlus プレイリストマネージャー",
+  "version": "1.0.0",
+  "description": "ニコニコチャンネルプラスにプレイリスト機能を追加し、動画を整理できるようにします。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://nicochannel.jp/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NicoPlus プレイリストマネージャー"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://nicochannel.jp/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

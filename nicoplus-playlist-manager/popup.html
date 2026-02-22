@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NicoPlus プレイリストマネージャー</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { width: 320px; min-height: 256px; background: #111827; color: #f3f4f6; font-family: system-ui, sans-serif; font-size: 11px; padding: 10px; margin: 0; }
+    .popup-section + .popup-section { margin-top: 10px; }
+    .popup-title { font-size: 11px; font-weight: 700; color: #ef4444; border-bottom: 1px solid #374151; padding-bottom: 6px; margin: 0 0 8px 0; }
+    .btn-add { display: block; width: 100%; padding: 8px 12px; background: #dc2626; color: #fff; font-weight: 500; font-size: 11px; border: none; border-radius: 6px; cursor: pointer; }
+    .btn-add:hover { background: #b91c1c; }
+    .btn-add:disabled { opacity: 0.6; cursor: not-allowed; }
+    #add-status { font-size: 10px; color: #9ca3af; margin-top: 4px; }
+    #add-status.hidden { display: none; }
+    #add-status.text-error { color: #f87171; }
+    .section-label { font-size: 10px; font-weight: 500; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    #playlist-list { list-style: none; padding: 0; margin: 0; max-height: 208px; overflow-y: auto; }
+    #playlist-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #1f2937; margin-bottom: 4px; }
+    .playlist-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 4px; background: #374151; flex-shrink: 0; }
+    .playlist-thumb-placeholder { width: 28px; height: 28px; border-radius: 4px; background: #374151; flex-shrink: 0; }
+    .playlist-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .playlist-count { color: #6b7280; font-size: 10px; flex-shrink: 0; }
+    .btn-options { display: block; width: 100%; padding: 8px 12px; background: #1f2937; color: #e5e7eb; font-size: 11px; font-weight: 500; border: 1px solid #4b5563; border-radius: 6px; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-options:hover { background: #374151; border-color: #6b7280; color: #fff; }
+    .select-label { font-size: 10px; color: #9ca3af; margin-bottom: 4px; }
+    #playlist-select { width: 100%; padding: 6px 8px; background: #1f2937; border: 1px solid #4b5563; border-radius: 4px; color: #f3f4f6; font-size: 11px; margin-bottom: 8px; }
+    .btn-new-list { width: 100%; padding: 6px 12px; background: #374151; color: #e5e7eb; font-size: 11px; border: 1px solid #4b5563; border-radius: 6px; cursor: pointer; margin-bottom: 8px; }
+    .btn-new-list:hover { background: #4b5563; }
+    #playlist-list li { cursor: default; }
+    .btn-play-list { padding: 2px 6px; font-size: 10px; background: #dc2626; color: #fff; border: none; border-radius: 4px; cursor: pointer; flex-shrink: 0; }
+    .btn-play-list:hover { background: #b91c1c; }
+    .btn-play-list:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="popup-section">
+    <h1 class="popup-title">NicoPlus プレイリストマネージャー</h1>
+    <p class="select-label">追加先プレイリスト</p>
+    <select id="playlist-select"></select>
+    <button id="add-to-playlist" class="btn-add" type="button">この動画を追加</button>
+    <p id="add-status" class="hidden"></p>
+  </div>
+  <div class="popup-section">
+    <h2 class="section-label">プレイリスト一覧</h2>
+    <button id="new-playlist" type="button" class="btn-new-list">＋ 新規プレイリスト</button>
+    <ul id="playlist-list"></ul>
+  </div>
+  <div class="popup-section">
+    <button id="open-options" type="button" class="btn-options">オプションを開く</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
